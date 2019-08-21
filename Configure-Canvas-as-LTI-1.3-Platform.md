@@ -18,6 +18,8 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 **JWK Method**: Public JWK (tool public key, use value from example: https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/configs/public.jwk.json)  
 **LTI Advantage Services**: Enable all toggles  
 
+**Note**: You may generate other public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS
+
 ![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/003.png)
 
 4. Change “State” from OFF to ON for the new created key
@@ -30,7 +32,7 @@ Insert “ClientID” from the created Key (value from Details column)
 
 6. Update settings on the python side: https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/configs/game.json
 
-```
+```javascript
 "https://canvas.instructure.com": {
 
     // from Canvas: Developer Keys -> value from Details column
@@ -55,6 +57,8 @@ Insert “ClientID” from the created Key (value from Details column)
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
 }
 ```
+
+**Note**: You may generate other public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS
 
 ![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/004.png)
 --
