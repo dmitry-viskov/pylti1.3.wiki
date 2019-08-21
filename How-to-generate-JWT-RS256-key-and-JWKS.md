@@ -7,6 +7,16 @@ cat jwtRS256.key.pub
 ```
 (Taken from https://gist.github.com/ygotthilf/baa58da5c3dd1f69fae9)
 
+You may do the same using Python and [pycryptodome](https://pypi.org/project/pycryptodome/) library:
+
+```python
+from Crypto.PublicKey import RSA
+
+key = RSA.generate(4096)
+private_key = key.exportKey()
+public_key = key.publickey().exportKey()
+```
+
 Convert Public Key to JWKS using Python and [jwcrypto](https://pypi.org/project/jwcrypto/) library:
 
 ```python
