@@ -1,10 +1,10 @@
-Consider [game example](https://github.com/dmitry-viskov/pylti1.3/tree/master/examples/game) in this repository as LTI 1.3 Tool.
+Consider [game example](https://github.com/dmitry-viskov/pylti1.3-django-example) as LTI 1.3 Tool.
 
 1. Canvas was installed locally in Docker using default manual:
 
 https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 
-2. Enable LTI 1.3 in “Settings / Feature Options” (in the new test org):
+2. Enable LTI 1.3 in "Settings / Feature Options" (in the new test org):
 
 ![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/001.png)
 
@@ -15,25 +15,46 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 **Redirect URIs**: http://127.0.0.1:9001/launch/  
 **Target Link URI**: http://127.0.0.1:9001/launch/  
 **OpenID Connect Initiation Url**: http://127.0.0.1:9001/login/  
-**JWK Method**: Public JWK (tool public key, use value from example: https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/configs/public.jwk.json)  
+**JWK Method**: Public JWK (you may use value from example: https://github.com/dmitry-viskov/pylti1.3-django-example/blob/master/configs/public.jwk.json)  
 **LTI Advantage Services**: Enable all toggles  
-
-**Note**: You may generate other public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS
+**Placements**: Choose "Assignment Selection"  
+**Assignment Selection / Target Link URI**: http://127.0.0.1:9001/launch/  
+**Assignment Selection / Select Message Type**: LtiDeepLinkingRequest  
 
 ![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/003.png)
 
-4. Change “State” from OFF to ON for the new created key
+**Note**: You may generate other jwk and public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS . Also you may provide JWKS using Tool Config API:
 
-5. Create new External App: “Settings -> Apps -> +App”  
-Choose “Configuration Type: by ClientID”  
-Insert “ClientID” from the created Key (value from Details column)
+```python
+from urllib.parse import unquote
+from django.http import JsonResponse
+from pylti1p3.tool_config import ToolConfJsonFile
+
+def get_jwks(request):
+    iss = request.GET.get('iss')
+    if not iss:
+        return JsonResponse({'error': "iss was not passed"})
+    iss = unquote(iss)
+    tool_conf = ToolConfJsonFile('../path/to/json')
+    data = tool_conf.get_jwks(iss)
+    return JsonResponse(data, safe=False)
+
+```
+But unfortunately somehow it doesn't work in Canvas (https://github.com/instructure/canvas-lms/issues/1613)
+
+4. Change "State" from **OFF** to **ON** for the new created key
+
+5. Create new External App: "Settings -> Apps -> +App"  
+Choose "Configuration Type: by ClientID"  
+Insert "ClientID" from the created Key (value from Details column)
 
 ![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/009.png)
 
-6. Update settings on the python side: https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/configs/game.json
+6. Update settings on the python side: https://github.com/dmitry-viskov/pylti1.3-django-example/blob/master/configs/game.json
 
 ```javascript
-"https://canvas.instructure.com": {
+"https://canvas.instructure.com": [{
+    "default": true,
 
     // from Canvas: Developer Keys -> value from Details column
     "client_id": "10000000000004",
@@ -53,12 +74,13 @@ Insert “ClientID” from the created Key (value from Details column)
     // Tool's private key 
     "private_key_file": "private.key",
 
+    // Tool's public key 
+    "public_key_file": "public.key",
+
     // copy deployment ID from the Canvas created app (screenshot below)
     "deployment_ids": ["6:8865aa05b4b79b64a91a86042e43af5ea8ae79eb"]
-}
+}]
 ```
-
-**Note**: You may generate other public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS
 
 ![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/004.png)
 --
