@@ -6,11 +6,11 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 
 2. Enable LTI 1.3 in “Settings / Feature Options” (in the new test org):
 
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/001.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/001.png)
 
 3. Go to the “Developer Keys” section and create new LTI Key:
 
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/002.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/002.png)
  
 **Redirect URIs**: http://127.0.0.1:9001/launch/  
 **Target Link URI**: http://127.0.0.1:9001/launch/  
@@ -20,7 +20,7 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 
 **Note**: You may generate other public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS
 
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/003.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/003.png)
 
 4. Change “State” from OFF to ON for the new created key
 
@@ -28,7 +28,7 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 Choose “Configuration Type: by ClientID”  
 Insert “ClientID” from the created Key (value from Details column)
 
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/009.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/009.png)
 
 6. Update settings on the python side: https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/configs/game.json
 
@@ -60,14 +60,14 @@ Insert “ClientID” from the created Key (value from Details column)
 
 **Note**: You may generate other public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS
 
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/004.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/004.png)
 --
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/005.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/005.png)
 
 7. On Canvas side go to Course Assignments and create new External Tool using Launch URL (http://127.0.0.1:9001/launch/):
 
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/006.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/006.png)
 --
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/007.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/007.png)
 --
-![](https://github.com/dmitry-viskov/pylti1.3/blob/master/examples/canvas-lms/008.png)
+![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/008.png)
