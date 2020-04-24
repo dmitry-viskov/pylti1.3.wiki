@@ -40,7 +40,6 @@ def get_jwks(request):
     return JsonResponse(data, safe=False)
 
 ```
-But unfortunately somehow it doesn't work in Canvas (https://github.com/instructure/canvas-lms/issues/1613)
 
 4. Change "State" from **OFF** to **ON** for the new created key
 
