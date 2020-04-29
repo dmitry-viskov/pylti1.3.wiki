@@ -23,21 +23,26 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 
 ![](https://raw.githubusercontent.com/dmitry-viskov/repos-assets/master/pylti1p3/examples/canvas-lms/003.png)
 
-**Note**: You may generate other jwk and public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS . Also you may provide JWKS using Tool Config API:
+**Note**: You may generate other jwk and public+private keys using instruction: https://github.com/dmitry-viskov/pylti1.3/wiki/How-to-generate-JWT-RS256-key-and-JWKS . Also you may provide JWKS through URL using Tool Config API:
 
 ```python
-from urllib.parse import unquote
 from django.http import JsonResponse
-from pylti1p3.tool_config import ToolConfJsonFile
+from pylti1p3.registration import Registration
+
+def get_jwk_from_public_key(key_name):
+    f = open(key_path, 'r')
+    key_content = f.read()
+    jwk = Registration.get_jwk(key_content)
+    f.close()
+    return jwk
 
 def get_jwks(request):
-    iss = request.GET.get('iss')
-    if not iss:
-        return JsonResponse({'error': "iss was not passed"})
-    iss = unquote(iss)
-    tool_conf = ToolConfJsonFile('../path/to/json')
-    data = tool_conf.get_jwks(iss)
-    return JsonResponse(data, safe=False)
+    result_keys = []
+    public_keys = ['public.key', 'public2.key', 'public3.key']
+    for key in public_keys:
+        jwk = get_jwk_from_public_key(key)
+        result_keys.append(jwk)
+    return JsonResponse({'keys': result_keys}, safe=False)
 
 ```
 
