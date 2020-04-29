@@ -15,7 +15,7 @@ https://github.com/instructure/canvas-lms/wiki/Quick-Start#automated-setup
 **Redirect URIs**: http://127.0.0.1:9001/launch/  
 **Target Link URI**: http://127.0.0.1:9001/launch/  
 **OpenID Connect Initiation Url**: http://127.0.0.1:9001/login/  
-**JWK Method**: Public JWK (you may use value from example: https://github.com/dmitry-viskov/pylti1.3-django-example/blob/master/configs/public.jwk.json)  
+**JWK Method**: Public JWK (you may use value from example: https://github.com/dmitry-viskov/pylti1.3-django-example/blob/master/configs/public.jwk.json) or set URL: http://127.0.0.1:9001/jwks/ 
 **LTI Advantage Services**: Enable all toggles  
 **Placements**: Choose "Assignment Selection"  
 **Assignment Selection / Target Link URI**: http://127.0.0.1:9001/launch/  
